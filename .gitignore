@@ -1,0 +1,14 @@
+node_modules/
+npm-debug.log*
+package-lock.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200">
+  <rect width="600" height="200" fill="#0f0f0f"/>
+  <!-- Left bracket -->
+  <path d="M60 40 L40 100 L60 160" stroke="#6C63FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right bracket -->
+  <path d="M140 40 L120 100 L140 160" stroke="#6C63FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Code slash -->
+  <path d="M90 30 L110 170" stroke="#00D4AA" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Title -->
+  <text x="180" y="88" fill="#ffffff" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="bold">Kilo</text>
+  <!-- Subtitle accent -->
+  <text x="180" y="132" fill="#6C63FF" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="bold">Code</text>
+  <!-- Tagline -->
+  <text x="180" y="162" fill="#888888" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14">Open Source AI Coding Agent</text>
+</svg>

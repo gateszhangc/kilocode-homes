@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilo Code - Open Source AI Coding Agent for VS Code, JetBrains, and CLI</title>
+<meta name="description" content="Kilo Code is the most popular open source AI coding agent. Build, ship, and iterate with any model in VS Code, JetBrains, CLI, and Cloud. Code smarter with AI that understands your entire codebase.">
+<meta name="keywords" content="AI coding agent, open source AI coding, VS Code AI, JetBrains AI, CLI AI agent, Kilo Code, AI code assistant, code automation, AI developer tools, agentic coding">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kilocode.dev/">
+<meta property="og:title" content="Kilo Code - Open Source AI Coding Agent">
+<meta property="og:description" content="The most popular open source AI coding agent. Code with any model in VS Code, JetBrains, CLI, and Cloud agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kilocode.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kilo Code - Open Source AI Coding Agent">
+<meta name="twitter:description" content="The most popular open source AI coding agent. Build, ship, and iterate with any model, everywhere you work.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a0b;
+    color: #e8e8e8;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; max-width: 1280px; margin: 0 auto;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon { width: 36px; height: 36px; }
+  .logo-text { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+  .logo-k { color: #7c6ff7; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { color: #aaa; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: #7c6ff7; color: #fff; border: none; padding: 10px 24px;
+    border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s; text-decoration: none;
+  }
+  .nav-cta:hover { background: #6a5ee6; }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 100px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: 50%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(124,111,247,0.08) 0%, transparent 70%);
+    transform: translate(-50%, 0);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,111,247,0.12); border: 1px solid rgba(124,111,247,0.25);
+    padding: 8px 18px; border-radius: 100px; font-size: 13px; color: #a89bff;
+    margin-bottom: 32px; font-weight: 500;
+  }
+  .hero h1 {
+    font-size: 72px; font-weight: 800; line-height: 1.1; letter-spacing: -2px;
+    margin-bottom: 24px; position: relative;
+  }
+  .hero h1 .accent { background: linear-gradient(135deg, #7c6ff7, #00d4aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero h1 .models-line { display: block; color: #fff; }
+  .hero h1 .workflows-line { display: block; color: #666; font-weight: 600; font-size: 56px; }
+  .hero p {
+    font-size: 20px; color: #999; max-width: 640px; margin: 0 auto 40px;
+    position: relative;
+  }
+  .hero-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; position: relative; }
+  .btn-primary {
+    background: #7c6ff7; color: #fff; border: none; padding: 16px 36px;
+    border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .btn-primary:hover { background: #6a5ee6; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,111,247,0.3); }
+  .btn-secondary {
+    background: transparent; color: #ccc; border: 1px solid #333; padding: 16px 36px;
+    border-radius: 10px; font-size: 16px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: #666; color: #fff; }
+  .hero-platforms { display: flex; justify-content: center; gap: 40px; margin-top: 48px; position: relative; }
+  .hero-platforms span { color: #555; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Trust bar */
+  .trust-bar {
+    text-align: center; padding: 60px 24px; border-top: 1px solid #1a1a1c; border-bottom: 1px solid #1a1a1c;
+  }
+  .trust-bar h3 { font-size: 13px; color: #555; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 40px; font-weight: 600; }
+  .trust-stats { display: flex; justify-content: center; gap: 80px; }
+  .trust-stat { text-align: center; }
+  .trust-stat .number { font-size: 48px; font-weight: 800; color: #fff; letter-spacing: -1px; }
+  .trust-stat .label { font-size: 14px; color: #777; margin-top: 4px; }
+
+  /* Terminal section */
+  .terminal-section {
+    padding: 100px 24px; border-bottom: 1px solid #1a1a1c;
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-header h2 { font-size: 40px; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: -1px; }
+  .section-header p { font-size: 18px; color: #888; max-width: 600px; margin: 0 auto; }
+  .terminal-box {
+    background: #111113; border: 1px solid #1e1e20; border-radius: 12px; overflow: hidden;
+    max-width: 800px; margin: 0 auto;
+  }
+  .terminal-header {
+    display: flex; align-items: center; gap: 8px; padding: 14px 20px;
+    background: #161618; border-bottom: 1px solid #1e1e20;
+  }
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot:nth-child(1) { background: #ff5f56; }
+  .terminal-dot:nth-child(2) { background: #ffbd2e; }
+  .terminal-dot:nth-child(3) { background: #27c93f; }
+  .terminal-dot-label { margin-left: 12px; color: #555; font-size: 12px; font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; }
+  .terminal-body { padding: 24px; font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; font-size: 14px; line-height: 1.7; color: #bbb; }
+  .terminal-body .prompt { color: #7c6ff7; }
+  .terminal-body .cmd { color: #e8e8e8; }
+  .terminal-body .output { color: #888; }
+  .terminal-body .success { color: #00d4aa; }
+  .terminal-body .comment { color: #555; }
+
+  /* Feature cards */
+  .features-section { padding: 100px 24px; border-bottom: 1px solid #1a1a1c; }
+  .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .feature-card {
+    background: #111113; border: 1px solid #1e1e20; border-radius: 12px;
+    padding: 32px; transition: all 0.2s;
+  }
+  .feature-card:hover { border-color: #333; background: #141416; }
+  .feature-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+  .feature-card h3 { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: #888; line-height: 1.7; }
+  .feature-card ul { list-style: none; margin-top: 16px; }
+  .feature-card ul li { font-size: 14px; color: #777; padding: 4px 0; padding-left: 20px; position: relative; }
+  .feature-card ul li::before { content: '→'; position: absolute; left: 0; color: #7c6ff7; }
+
+  /* Mode cards */
+  .modes-section { padding: 100px 24px; border-bottom: 1px solid #1a1a1c; }
+  .modes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .mode-card {
+    background: #111113; border: 1px solid #1e1e20; border-radius: 12px;
+    padding: 28px; text-align: center; transition: all 0.2s;
+  }
+  .mode-card:hover { border-color: #333; transform: translateY(-2px); }
+  .mode-card .emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+  .mode-card h4 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .mode-card p { font-size: 13px; color: #777; line-height: 1.6; }
+
+  /* Claw section */
+  .claw-section { padding: 100px 24px; border-bottom: 1px solid #1a1a1c; }
+  .claw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1000px; margin: 0 auto; align-items: center; }
+  .claw-content h2 { font-size: 40px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: -1px; }
+  .claw-content .subtitle { font-size: 18px; color: #888; margin-bottom: 32px; }
+  .claw-content ul { list-style: none; }
+  .claw-content ul li { font-size: 15px; color: #aaa; padding: 10px 0; border-bottom: 1px solid #1a1a1c; }
+  .claw-content ul li:last-child { border-bottom: none; }
+  .claw-content ul li strong { color: #e8e8e8; }
+  .claw-visual {
+    background: #111113; border: 1px solid #1e1e20; border-radius: 12px; padding: 40px;
+    text-align: center;
+  }
+  .claw-visual h4 { font-size: 18px; font-weight: 600; color: #7c6ff7; margin-bottom: 12px; }
+  .claw-visual p { font-size: 14px; color: #888; }
+
+  /* Pricing note */
+  .note-section { padding: 80px 24px; text-align: center; border-bottom: 1px solid #1a1a1c; }
+  .note-section h2 { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+  .note-section p { font-size: 18px; color: #888; max-width: 500px; margin: 0 auto 32px; }
+  .note-section .btn-primary { display: inline-block; }
+
+  /* FAQ */
+  .faq-section { padding: 100px 24px; }
+  .faq-list { max-width: 800px; margin: 40px auto 0; }
+  .faq-item { border-bottom: 1px solid #1a1a1c; padding: 20px 0; }
+  .faq-question {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; background: none; border: none; color: #ccc; font-size: 15px;
+    font-weight: 500; cursor: pointer; padding: 4px 0; text-align: left;
+    font-family: inherit;
+  }
+  .faq-question:hover { color: #fff; }
+  .faq-arrow { font-size: 12px; color: #555; transition: transform 0.2s; }
+  .faq-item.active .faq-arrow { transform: rotate(180deg); }
+  .faq-answer { display: none; padding: 16px 0 8px; font-size: 14px; color: #888; line-height: 1.7; }
+  .faq-item.active .faq-answer { display: block; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #1a1a1c; padding: 60px 24px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1280px; margin: 0 auto; }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; color: #666; max-width: 280px; line-height: 1.7; }
+  .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 20px; font-weight: 600; }
+  .footer-col a { display: block; color: #888; text-decoration: none; font-size: 14px; padding: 6px 0; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { text-align: center; margin-top: 60px; padding-top: 24px; border-top: 1px solid #1a1a1c; font-size: 13px; color: #555; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .hero h1 .workflows-line { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .nav-links { display: none; }
+    .trust-stats { flex-direction: column; gap: 32px; }
+    .features-grid, .modes-grid, .claw-grid { grid-template-columns: 1fr; }
+    .modes-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .terminal-body { font-size: 12px; }
+  }
+  @media (max-width: 480px) {
+    .modes-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-buttons { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a href="/" class="logo">
+    <img src="favicon.svg" alt="Kilo Code" class="logo-icon">
+    <span class="logo-text"><span class="logo-k">Kilo</span> Code</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Features</a>
+    <a href="#">Modes</a>
+    <a href="#">Pricing</a>
+    <a href="#">Docs</a>
+    <a href="#">Blog</a>
+    <a href="#" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">&#9733; #1 Open Source AI Coding Agent</div>
+  <h1>
+    <span class="accent models-line">Models change.</span>
+    <span class="workflows-line">Great workflows don't.</span>
+  </h1>
+  <p>Build, ship, and iterate with any model, everywhere you work.</p>
+  <div class="hero-buttons">
+    <a href="https://mirofish.my/" class="btn-primary" target="_blank" rel="noopener noreferrer">Get Started Free</a>
+    <a href="#" class="btn-secondary">Host an Agent</a>
+  </div>
+  <div class="hero-platforms">
+    <span>VS Code</span>
+    <span>JetBrains</span>
+    <span>CLI</span>
+    <span>Cloud</span>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+  <h3>Trusted by developers at the world's most innovative companies</h3>
+  <div class="trust-stats">
+    <div class="trust-stat">
+      <div class="number">#1</div>
+      <div class="label">Open Source Product of the Month</div>
+    </div>
+    <div class="trust-stat">
+      <div class="number">3M+</div>
+      <div class="label">Developers</div>
+    </div>
+    <div class="trust-stat">
+      <div class="number">30T+</div>
+      <div class="label">Tokens Processed</div>
+    </div>
+  </div>
+</section>
+
+<!-- Terminal Demo -->
+<section class="terminal-section">
+  <div class="section-header">
+    <h2>Code with Any Model</h2>
+    <p>One agent to rule them all. Switch between models without switching tools.</p>
+  </div>
+  <div class="terminal-box">
+    <div class="terminal-header">
+      <span class="terminal-dot"></span>
+      <span class="terminal-dot"></span>
+      <span class="terminal-dot"></span>
+      <span class="terminal-dot-label">~ /project — zsh</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="prompt">$</span> <span class="cmd">kilo init</span></div>
+      <div><span class="success">✓</span> <span class="output">Project initialized in 2.3s</span></div>
+      <div><span class="prompt">$</span> <span class="cmd">kilo run --model claude-opus-4</span></div>
+      <div><span class="success">✓</span> <span class="output">Agent started — analyzing codebase...</span></div>
+      <div><span class="comment"># Understanding project structure and dependencies</span></div>
+      <div><span class="success">✓</span> <span class="output">Refactored 8 files — all tests pass</span></div>
+      <div><span class="prompt">$</span> <span class="cmd">kilo run --model gpt-5</span></div>
+      <div><span class="success">✓</span> <span class="output">Feature implemented — 100% code coverage</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Modes -->
+<section class="modes-section">
+  <div class="section-header">
+    <h2>Built for Agentic Engineering</h2>
+    <p>Multiple modes, one agent. Switch contexts without switching tools.</p>
+  </div>
+  <div class="modes-grid">
+    <div class="mode-card">
+      <span class="emoji">&#128221;</span>
+      <h4>Ask</h4>
+      <p>Ask questions about your codebase and get instant answers with full context.</p>
+    </div>
+    <div class="mode-card">
+      <span class="emoji">&#128220;</span>
+      <h4>Architect</h4>
+      <p>Plan complex features and get structured guidance before writing code.</p>
+    </div>
+    <div class="mode-card">
+      <span class="emoji">&#128187;</span>
+      <h4>Code</h4>
+      <p>Write, refactor, and ship production-ready code with AI that understands your codebase.</p>
+    </div>
+    <div class="mode-card">
+      <span class="emoji">&#128269;</span>
+      <h4>Debug</h4>
+      <p>Identify and fix bugs fast with an agent that reads errors and traces issues.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="section-header">
+    <h2>Everything You Need</h2>
+    <p>One agent for every stage of development.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background: rgba(124,111,247,0.15);">&#9889;</div>
+      <h3>Open Source</h3>
+      <p>The most popular open source AI coding agent. Apache-2.0 licensed, community-driven, and fully transparent.</p>
+      <ul>
+        <li>Active community contributions</li>
+        <li>Self-hostable</li>
+        <li>Extensible plugin system</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background: rgba(0,212,170,0.15);">&#127760;</div>
+      <h3>Works Everywhere</h3>
+      <p>VS Code, JetBrains, and CLI — use Kilo Code wherever you write code. Cloud agents for 24/7 automation.</p>
+      <ul>
+        <li>VS Code extension</li>
+        <li>JetBrains plugin</li>
+        <li>CLI native support</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background: rgba(255,183,77,0.15);">&#128640;</div>
+      <h3>Model Freedom</h3>
+      <p>Use any model — Claude, GPT, DeepSeek, Gemini, open-source models, or your own fine-tuned models.</p>
+      <ul>
+        <li>500+ supported models</li>
+        <li>Bring your own API key</li>
+        <li>Zero markup on models</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background: rgba(239,68,68,0.15);">&#128200;</div>
+      <h3>Code Review</h3>
+      <p>Automated code review that catches bugs, enforces standards, and suggests improvements before merge.</p>
+      <ul>
+        <li>PR review automation</li>
+        <li>Security vulnerability scanning</li>
+        <li>Style enforcement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- KiloClaw section -->
+<section class="claw-section">
+  <div class="claw-grid">
+    <div class="claw-content">
+      <h2>KiloClaw</h2>
+      <p class="subtitle">Your agent, running 24/7. Fully managed, zero setup.</p>
+      <ul>
+        <li><strong>One-click deploy.</strong> No SSH, no Docker, no yaml files. Go from zero to running in under 60 seconds.</li>
+        <li><strong>Chat where you are.</strong> Connect via Telegram, Discord, or Slack. Your agent runs shell commands and acts on your behalf.</li>
+        <li><strong>Fully managed.</strong> Auto-restart, monitoring, security updates, and 500+ models at zero markup.</li>
+      </ul>
+    </div>
+    <div class="claw-visual">
+      <h4>&#9889; KiloClaw</h4>
+      <p>OpenClaw without the self-hosting headaches.<br><br>Deploy in under 60 seconds.<br>500+ models. Zero markup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="note-section">
+  <h2>Ready to Get Started?</h2>
+  <p>Start coding with the most popular open source AI coding agent.</p>
+  <a href="https://mirofish.my/" class="btn-primary" target="_blank" rel="noopener noreferrer">Get Started Free</a>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-header">
+    <h2>Frequently Asked Questions</h2>
+    <p>Direct answers to common questions about Kilo Code.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item active">
+      <button class="faq-question" onclick="toggleFaq(this)">What is Kilo Code? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Kilo Code is the most popular open source AI coding agent. It helps you write, refactor, and ship code faster with AI that understands your entire codebase. It works with any model and across all major IDEs and platforms.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is Kilo Code free? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Kilo Code is open source and free to use. You can bring your own API key for the AI models, or use Kilo Auto which offers a free tier with no credit card required.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">How do I install Kilo Code? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Install Kilo Code directly from the VS Code marketplace, JetBrains plugin marketplace, or via npm for CLI usage. One command, no configuration needed.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What IDEs and platforms does Kilo support? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Kilo Code supports VS Code, JetBrains IDEs (IntelliJ, PyCharm, WebStorm), CLI, and Cloud Agents. It works wherever you write code.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Which AI models does Kilo Code support? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Kilo Code supports 500+ models including Claude, GPT, DeepSeek, Gemini, and open-source models. You can bring your own API key and switch models on the fly.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Can I use Kilo Code on a team? <span class="faq-arrow">&#9660;</span></button>
+      <div class="faq-answer">Yes, Kilo Code offers team and enterprise plans with centralized billing, admin controls, and shared configurations for your entire organization.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <img src="favicon.svg" alt="Kilo Code" class="logo-icon" style="width:28px;height:28px;">
+        <span class="logo-text" style="font-size:18px;"><span class="logo-k">Kilo</span> Code</span>
+      </a>
+      <p>The most popular open source AI coding agent. Code smarter with AI that understands your codebase and works the way you do.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#">Features</a>
+      <a href="#">Modes</a>
+      <a href="#">Pricing</a>
+      <a href="#">Changelog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Documentation</a>
+      <a href="#">Blog</a>
+      <a href="#">Community</a>
+      <a href="#">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Open Source</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Kilo Code. All rights reserved. Made with dedication to open source.
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isActive = item.classList.contains('active');
+  document.querySelectorAll('.faq-item.active').forEach(el => el.classList.remove('active'));
+  if (!isActive) item.classList.add('active');
+}
+</script>
+
+</body>
+</html>
